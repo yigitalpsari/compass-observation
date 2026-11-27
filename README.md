@@ -71,7 +71,7 @@ No installation, Node.js, or server required!
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/yigitalpsari/compass-observation-book.git
+   git clone https://github.com/yigitalpsari/compass-observation.git
    ```
 2. Double-click `index.html` to open it in any web browser (Chrome, Edge, Firefox, Safari, Opera).
 3. (Optional) Save it to a USB flash drive or ship's desktop for completely offline use at sea.
@@ -143,7 +143,7 @@ Herhangi bir kurulum, sunucu veya paket yöneticisi gerekmez!
 
 1. Depoyu indirin:
    ```bash
-   git clone https://github.com/yigitalpsari/compass-observation-book.git
+   git clone https://github.com/yigitalpsari/compass-observation.git
    ```
 2. Klasör içerisindeki `index.html` dosyasına çift tıklayarak herhangi bir internet tarayıcısında (Chrome, Edge, Firefox vb.) hemen kullanmaya başlayabilirsiniz.
 3. Gemideki bilgisayara bir USB bellek ile aktararak ömür boyu internete ihtiyaç duymadan kullanabilirsiniz.
