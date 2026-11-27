@@ -74,7 +74,7 @@ No installation, Node.js, or server required!
 
 ---
 
-### 👨‍💻 Developer
+### 👨‍💻 Author
 - **Yiğit Alp Sarı** - [GitHub Profile](https://github.com/yigitalpsari)
 
 ---
