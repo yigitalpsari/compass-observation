@@ -67,9 +67,9 @@ No installation, Node.js, or server required!
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/yigitalpsari/compass-observation-book.git
+   git clone https://github.com/yigitalpsari/compass-observation.git
    ```
-2. Double-click `index.html` to open it in any web browser (Chrome, Edge, Firefox, Safari, Opera).
+2. Double-click `COMPASS_OBSERVATION.html` to open it in any web browser (Chrome, Edge, Firefox, Safari, Opera).
 3. (Optional) Save it to a USB flash drive or ship's desktop for completely offline use at sea.
 
 ---
