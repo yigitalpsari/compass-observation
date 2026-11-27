@@ -50,11 +50,8 @@ It runs **100% offline** with zero external dependencies (no frameworks, no CDNs
   - One-click print stylesheet that strips away forms and controls, printing solely the clean logbook ledger across landscape A4 paper.
 
 - 🌓 **Dual Themes:**
-  - **Night Mode (Gece Modu):** High-contrast dark theme designed for bridge night watches without blinding night vision.
-  - **Day Mode (Gündüz Modu):** Classic Windows/Navigator Light aesthetic.
-
-- 🌐 **Full Bilingual UI Support (EN / TR):**
-  - Instant toggle with national flags (`🇬🇧 English` / `🇹🇷 Türkçe`).
+  - **Night Mode:** High-contrast dark theme designed for bridge night watches without blinding night vision.
+  - **Day Mode:** Classic Windows/Navigator Light aesthetic.
 
 - 💾 **Permanent Local Storage:**
   - All log entries, custom officer schedules, theme, and language preferences persist across reloads and browser sessions.
