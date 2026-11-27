@@ -53,8 +53,11 @@ It runs **100% offline** with zero external dependencies (no frameworks, no CDNs
   - **Night Mode:** High-contrast dark theme designed for bridge night watches without blinding night vision.
   - **Day Mode:** Classic Windows/Navigator Light aesthetic.
 
+- 🌐 **Standard English Interface:**
+  - Compliant with standard IMO and international maritime bridge terminology.
+
 - 💾 **Permanent Local Storage:**
-  - All log entries, custom officer schedules, theme, and language preferences persist across reloads and browser sessions.
+  - All log entries, custom officer schedules, and theme preferences persist across reloads and browser sessions.
 
 ---
 
@@ -64,9 +67,9 @@ No installation, Node.js, or server required!
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/yigitalpsari/compass-observation.git
+   git clone https://github.com/yigitalpsari/compass-observation-book.git
    ```
-2. Double-click `COMPASS_OBSERVATION.html` to open it in any web browser (Chrome, Edge, Firefox, Safari, Opera).
+2. Double-click `index.html` to open it in any web browser (Chrome, Edge, Firefox, Safari, Opera).
 3. (Optional) Save it to a USB flash drive or ship's desktop for completely offline use at sea.
 
 ---
