@@ -6,11 +6,7 @@
 [![Pure Vanilla JS](https://img.shields.io/badge/Vanilla_JS-100%25_Offline-orange.svg)]()
 [![Platform: Web](https://img.shields.io/badge/Platform-All_Browsers-lightgrey.svg)]()
 
-> **[🇹🇷 Türkçe Açıklama](#-türkçe-açıklama)** | **[🇬🇧 English Description](#-english-description)**
-
 ---
-
-## 🇬🇧 English Description
 
 ### 🌟 Overview
 **Celestial Navigation & Compass Observation Book** is a standalone, single-file offline web application built specifically for bridge watchkeeping officers and navigators. It serves two essential purposes:
@@ -57,7 +53,7 @@ It runs **100% offline** with zero external dependencies (no frameworks, no CDNs
   - **Night Mode (Gece Modu):** High-contrast dark theme designed for bridge night watches without blinding night vision.
   - **Day Mode (Gündüz Modu):** Classic Windows/Navigator Light aesthetic.
 
-- 🌐 **Full Bilingual Support (EN / TR):**
+- 🌐 **Full Bilingual UI Support (EN / TR):**
   - Instant toggle with national flags (`🇬🇧 English` / `🇹🇷 Türkçe`).
 
 - 💾 **Permanent Local Storage:**
@@ -71,87 +67,17 @@ No installation, Node.js, or server required!
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/yigitalpsari/compass-observation.git
+   git clone https://github.com/yigitalpsari/compass-observation-book.git
    ```
 2. Double-click `index.html` to open it in any web browser (Chrome, Edge, Firefox, Safari, Opera).
 3. (Optional) Save it to a USB flash drive or ship's desktop for completely offline use at sea.
 
 ---
 
-<br/>
-
-## 🇹🇷 Türkçe Açıklama
-
-### 🌟 Genel Bakış
-**Celestial Navigation & Compass Observation Book**, gemi köprüüstü vardiya zabitleri ve kaptanlar için özel olarak geliştirilmiş, tek dosyalık ve çevrimdışı (offline) çalışan modern bir web uygulamasıdır.
-
-İki temel amaca hizmet eder:
-1. Gemilerde uzun yıllardır kullanılan emektar **Navigator Light (Celestial Navigation)** programının yaptığı gök cismi rasat hesaplamalarını modern ve hatasız bir astronomik algoritma ile web tarayıcısına taşır.
-2. Pusula Rasat Defteri'ne (**Compass Observation Book**) yazılması gereken tüm değerleri otomatik hesaplayarak doğrudan fiziksel defter tablosuna döker; hatasız, resmi standartlarda **Excel (.xlsx)** çıktısı ve **A4 Yatay Yazdır/PDF** alma imkanı sunar.
-
-**Hiçbir harici kütüphane, CDN veya internet bağlantısı gerektirmez; açık denizde, internetin olmadığı koşullarda %100 çevrimdışı çalışır.**
+### 👨‍💻 Developer
+- **Yiğit Alp Sarı** - [GitHub Profile](https://github.com/yigitalpsari)
 
 ---
 
-### ✨ Öne Çıkan Özellikler
-
-- 🛰️ **Yüksek Hassasiyetli Astronomik Seyir Motoru (Jean Meeus Algoritmaları):**
-  - **Güneş (Sun)**, **Ay (Moon)** ve **Demirkazık (Polaris)** için gerçek zamanlı efemeris hesaplamaları.
-  - Anlık çıktılar: **GHA, Deklinasyon (Dec), LHA, Sağ Açıklık (RA), Yarıçap (Semi-diameter), Hesaplanan Yükseklik ($Hc$) ve Semt ($Az.calc / Z_n$)**.
-  - Güneş olayları: **Doğuş (Rise), Meridyen Geçişi (Transit GMT), Batış (Set), Sabah ve Akşam Alacakaranlıkları (Civil Twilights)**.
-
-- 📖 **Birebir Pusula Rasat Defteri Formatı:**
-  - Uluslararası ticaret gemilerinde tutulan fiziksel iki sayfalı resmi **Compass Observation Book** defter formatının birebir aynısıdır.
-  - Sütun düzeni: `DATE`, `G.M.T. / LOCAL`, `SHIP'S POSITION` (LAT/LONG), `SHIP'S HEAD` (GYRO/STD/STEER), `BEARING` (TRUE/GYRO/STD), `OBJECT`, `ERROR` (GYRO/STD/STEER), `VARIATION`, `DEVIATION` (STD/STEER), `HEEL`, `REMARKS`, `OBSERVER`.
-
-- 🧠 **Otomatik Pusula Hesaplamaları ve Akıllı Seçimler:**
-  - $\text{True Bearing} = Az.calc$
-  - $\text{Gyro Bearing} = Az.calc - \text{Gyro Error}$
-  - $\text{Pusula Hatası (Compass Error)} = \text{Variation} + \text{Deviation (Standard)}$
-  - $\text{Standard Bearing} = Az.calc - \text{Compass Error}$
-  - $\text{Ship's Head Standard} = \text{Ship's Head Gyro} + \text{Gyro Error} - \text{Compass Error}$
-  - **Otomatik Gök Cismi Seçimi:** Girilen saate göre gündüz saatlerinde (04:00–16:00) otomatik Güneş'i, gece saatlerinde (16:00–04:00) otomatik Ay'ı seçer.
-  - **Otomatik Sancak/İskele (Remarks) Tespiti:** Geminin Gyro Pruvası ile gök cisminin semti ($Az.calc$) arasındaki nispi açıyı hesaplayarak `STBD RPT` (Sancak) veya `PORT RPT` (İskele) ibaresini otomatik belirler.
-  - **Otomatik Zabit/Gözlemci Seçimi:** Tanımlı vardiya saatlerine göre o anki nöbetçi zabiti otomatik olarak seçer.
-
-- ⚙️ **Dinamik Vardiya & Ayarlar Menüsü (⚙️):**
-  - Zabit ekleme, düzenleme ve silme (Master, Ch.Off, 2nd Off, 3rd Off vb.) ve her zabite gün içinde birden fazla vardiya saati atayabilme.
-  - Defterin 2. sütunundaki saat gösterimini **G.M.T.** veya **LOCAL (Gemi Saati)** olarak tek tıkla değiştirebilme.
-
-- 📊 **Gerçek ve Hatasız Native OpenXML Excel (.xlsx) Çıktısı:**
-  - Üçüncü parti kütüphane olmadan, saf JavaScript ile doğrudan standart ZIP/OpenXML mimarisinde gerçek `.xlsx` dosyası üretir.
-  - Excel açılışında "dosya biçimi ve uzantısı eşleşmiyor" uyarısı vermez, sütun genişlikleri optimize edilmiştir, hücre içi taşma (`####`) hatası yapmaz.
-
-- 🖨️ **Yazdırma ve PDF Desteği (A4 Landscape):**
-  - Yazdır veya PDF butonuna basıldığında üst kontrolleri ve panelleri gizler, yalnızca resmi defter tablosunu A4 yatay formata tam oturacak şekilde yazdırır.
-
-- 🌓 **İki Ayrı Tema Desteği:**
-  - **Gece Modu:** Köprüüstü gece vardiyalarında gözü yormayan yüksek kontrastlı koyu tema.
-  - **Gündüz Modu:** Klasik Windows ve Navigator Light nostaljik teması.
-
-- 🌐 **İki Dilli Kullanım (Türkçe / İngilizce):**
-  - Bayraklı buton ile (`🇬🇧 English` / `🇹🇷 Türkçe`) tek tıkla tam dil değişimi.
-
-- 💾 **Kalıcı Tarayıcı Hafızası (LocalStorage):**
-  - Kaydedilen tüm defter satırları, özel vardiya ayarları, tema ve dil tercihleri sayfayı yenileseniz veya tarayıcıyı kapatsanız dahi korunur.
-
----
-
-### 💻 Kurulum ve Çalıştırma
-
-Herhangi bir kurulum, sunucu veya paket yöneticisi gerekmez!
-
-1. Depoyu indirin:
-   ```bash
-   git clone https://github.com/yigitalpsari/compass-observation.git
-   ```
-2. Klasör içerisindeki `index.html` dosyasına çift tıklayarak herhangi bir internet tarayıcısında (Chrome, Edge, Firefox vb.) hemen kullanmaya başlayabilirsiniz.
-3. Gemideki bilgisayara bir USB bellek ile aktararak ömür boyu internete ihtiyaç duymadan kullanabilirsiniz.
-
----
-
-### 👨‍💻 Geliştirici / Developer
-- **Yiğit Alp Sarı** - [GitHub Profili](https://github.com/yigitalpsari)
-
-### 📄 Lisans / License
-Bu proje [MIT Lisansı](LICENSE) kapsamında özgürce kullanılabilir, geliştirilebilir ve paylaşılabilir.
+### 📄 License
+This project is open-source and available under the [MIT License](LICENSE).
