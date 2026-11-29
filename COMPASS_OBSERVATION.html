@@ -794,9 +794,30 @@
         <div class="form-group">
           <label>Celestial Object</label>
           <select id="celestialObject" onchange="runCalculation()">
-            <option value="SUN" selected>☀️ Sun</option>
-            <option value="MOON">🌙 Moon</option>
-            <option value="POLARIS">⭐ Polaris</option>
+            <optgroup label="Main Bodies">
+              <option value="SUN" selected>☀️ Sun</option>
+              <option value="MOON">🌙 Moon</option>
+              <option value="POLARIS">⭐ Polaris</option>
+            </optgroup>
+            <optgroup label="Navigational Planets">
+              <option value="VENUS">🪐 Venus</option>
+              <option value="MARS">🪐 Mars</option>
+              <option value="JUPITER">🪐 Jupiter</option>
+              <option value="SATURN">🪐 Saturn</option>
+            </optgroup>
+            <optgroup label="Navigational Stars">
+              <option value="SIRIUS">⭐ Sirius</option>
+              <option value="CANOPUS">⭐ Canopus</option>
+              <option value="VEGA">⭐ Vega</option>
+              <option value="ARCTURUS">⭐ Arcturus</option>
+              <option value="RIGEL">⭐ Rigel</option>
+              <option value="CAPELLA">⭐ Capella</option>
+              <option value="BETELGEUSE">⭐ Betelgeuse</option>
+              <option value="ALDEBARAN">⭐ Aldebaran</option>
+              <option value="SPICA">⭐ Spica</option>
+              <option value="ANTARES">⭐ Antares</option>
+              <option value="ALTAIR">⭐ Altair</option>
+            </optgroup>
           </select>
         </div>
         <div class="form-group">
@@ -1033,6 +1054,81 @@
           </div>
         </div>
       </div>
+
+      <!-- CELESTIAL OBJECT AUTO-SELECTION & SCHEDULE -->
+      <div class="settings-section">
+        <div class="settings-section-title">
+          <span>⭐ Celestial Body Auto-Selection Schedule</span>
+          <button class="btn btn-sm btn-success" onclick="showAddObjectRuleForm()">
+            ➕ Add Object Rule
+          </button>
+        </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+          Automatically select the celestial body based on the watch time intervals below:
+        </p>
+
+        <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px; background: var(--input-bg); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--card-border);">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 600; margin: 0; user-select: none;">
+            <input type="checkbox" id="chkAutoObject" onchange="toggleAutoObjectEnabled(this.checked)" checked style="width: 16px; height: 16px; cursor: pointer;">
+            <span>Enable Auto-Selection based on Watch Time</span>
+          </label>
+        </div>
+
+        <!-- Object Schedule List -->
+        <div id="objectScheduleList"></div>
+
+        <!-- Add / Edit Object Rule Form -->
+        <div id="objectRuleFormContainer" style="display: none;" class="schedule-form">
+          <div style="font-weight: bold; font-size: 12px; color: var(--accent);" id="objectFormTitleText">
+            New Celestial Body Rule
+          </div>
+          <div class="form-group">
+            <label>Celestial Object</label>
+            <select id="objRuleObjectSelect">
+              <optgroup label="Main Bodies">
+                <option value="SUN">☀️ Sun</option>
+                <option value="MOON">🌙 Moon</option>
+                <option value="POLARIS">⭐ Polaris</option>
+              </optgroup>
+              <optgroup label="Navigational Planets">
+                <option value="VENUS">🪐 Venus</option>
+                <option value="MARS">🪐 Mars</option>
+                <option value="JUPITER">🪐 Jupiter</option>
+                <option value="SATURN">🪐 Saturn</option>
+              </optgroup>
+              <optgroup label="Navigational Stars">
+                <option value="SIRIUS">⭐ Sirius</option>
+                <option value="CANOPUS">⭐ Canopus</option>
+                <option value="VEGA">⭐ Vega</option>
+                <option value="ARCTURUS">⭐ Arcturus</option>
+                <option value="RIGEL">⭐ Rigel</option>
+                <option value="CAPELLA">⭐ Capella</option>
+                <option value="BETELGEUSE">⭐ Betelgeuse</option>
+                <option value="ALDEBARAN">⭐ Aldebaran</option>
+                <option value="SPICA">⭐ Spica</option>
+                <option value="ANTARES">⭐ Antares</option>
+                <option value="ALTAIR">⭐ Altair</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="grid-2x2" style="margin-bottom: 6px;">
+            <div class="form-group">
+              <label>Start Time (HH:MM)</label>
+              <input type="time" id="objRuleStartTime" value="08:00">
+            </div>
+            <div class="form-group">
+              <label>End Time (HH:MM)</label>
+              <input type="time" id="objRuleEndTime" value="20:00">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px;">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="hideObjectRuleForm()">Cancel</button>
+            <button type="button" class="btn btn-sm btn-success" onclick="saveObjectRuleFromForm()">💾 Save Rule</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1070,6 +1166,37 @@
 
     let watchSchedule = [];
     let editingOfficerIndex = -1;
+
+    // CELESTIAL OBJECT SCHEDULE STATE
+    const CELESTIAL_OBJECT_LABELS = {
+      SUN: "☀️ Sun",
+      MOON: "🌙 Moon",
+      POLARIS: "⭐ Polaris",
+      VENUS: "🪐 Venus",
+      MARS: "🪐 Mars",
+      JUPITER: "🪐 Jupiter",
+      SATURN: "🪐 Saturn",
+      SIRIUS: "⭐ Sirius",
+      CANOPUS: "⭐ Canopus",
+      VEGA: "⭐ Vega",
+      ARCTURUS: "⭐ Arcturus",
+      RIGEL: "⭐ Rigel",
+      CAPELLA: "⭐ Capella",
+      BETELGEUSE: "⭐ Betelgeuse",
+      ALDEBARAN: "⭐ Aldebaran",
+      SPICA: "⭐ Spica",
+      ANTARES: "⭐ Antares",
+      ALTAIR: "⭐ Altair"
+    };
+
+    const defaultObjectSchedule = [
+      { object: "SUN", start: "08:00", end: "20:00" },
+      { object: "MOON", start: "20:00", end: "08:00" }
+    ];
+
+    let objectSchedule = [];
+    let autoObjectEnabled = true;
+    let editingObjectRuleIndex = -1;
 
     function loadWatchSchedule() {
       const saved = localStorage.getItem("compass_watch_schedule");
@@ -1119,8 +1246,12 @@
       document.getElementById("settingsModal").classList.add("active");
       document.getElementById("radioGmt").checked = (timeDisplayPref === "gmt");
       document.getElementById("radioLocal").checked = (timeDisplayPref === "local");
+      const chk = document.getElementById("chkAutoObject");
+      if (chk) chk.checked = autoObjectEnabled;
       hideOfficerForm();
+      hideObjectRuleForm();
       renderWatchScheduleList();
+      renderObjectScheduleList();
     }
 
     function closeSettingsModal() {
@@ -1264,6 +1395,126 @@
         watchSchedule.splice(idx, 1);
         saveWatchSchedule();
         renderWatchScheduleList();
+      }
+    }
+
+    // --- CELESTIAL OBJECT SCHEDULE ENGINE ---
+    function loadObjectSchedule() {
+      const savedEnabled = localStorage.getItem("compass_auto_object_enabled");
+      if (savedEnabled !== null) {
+        autoObjectEnabled = (savedEnabled === "true");
+      } else {
+        autoObjectEnabled = true;
+      }
+
+      const saved = localStorage.getItem("compass_object_schedule");
+      if (saved) {
+        try {
+          objectSchedule = JSON.parse(saved);
+        } catch (e) {
+          objectSchedule = JSON.parse(JSON.stringify(defaultObjectSchedule));
+        }
+      } else {
+        objectSchedule = JSON.parse(JSON.stringify(defaultObjectSchedule));
+      }
+    }
+
+    function saveObjectSchedule() {
+      localStorage.setItem("compass_object_schedule", JSON.stringify(objectSchedule));
+      localStorage.setItem("compass_auto_object_enabled", String(autoObjectEnabled));
+      const wt = document.getElementById("watchTime").value;
+      autoSelectCelestialObject(wt);
+      runCalculation();
+    }
+
+    function toggleAutoObjectEnabled(enabled) {
+      autoObjectEnabled = enabled;
+      saveObjectSchedule();
+    }
+
+    function renderObjectScheduleList() {
+      const listEl = document.getElementById("objectScheduleList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (!objectSchedule || objectSchedule.length === 0) {
+        listEl.innerHTML = `<div style="font-size: 11px; color: var(--text-muted); font-style: italic; padding: 6px 0;">No celestial object rules defined. Click "Add Object Rule" above to create one.</div>`;
+        return;
+      }
+
+      objectSchedule.forEach((rule, idx) => {
+        const item = document.createElement("div");
+        item.className = "schedule-item";
+        const label = CELESTIAL_OBJECT_LABELS[rule.object] || rule.object;
+
+        item.innerHTML = `
+          <div class="schedule-item-info">
+            <span class="schedule-name" style="min-width: 115px;">${label}</span>
+            <div><span class="schedule-slot-pill">🕒 ${rule.start} - ${rule.end}</span></div>
+          </div>
+          <div style="display: flex; gap: 4px;">
+            <button class="btn btn-sm" onclick="editObjectRule(${idx})" title="Edit">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteObjectRule(${idx})" title="Delete">🗑️</button>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function showAddObjectRuleForm() {
+      editingObjectRuleIndex = -1;
+      document.getElementById("objectFormTitleText").innerText = "New Celestial Body Rule";
+      document.getElementById("objRuleObjectSelect").value = "SUN";
+      document.getElementById("objRuleStartTime").value = "08:00";
+      document.getElementById("objRuleEndTime").value = "20:00";
+      document.getElementById("objectRuleFormContainer").style.display = "flex";
+      document.getElementById("objRuleObjectSelect").focus();
+    }
+
+    function editObjectRule(idx) {
+      editingObjectRuleIndex = idx;
+      const rule = objectSchedule[idx];
+      document.getElementById("objectFormTitleText").innerText = `Edit ${CELESTIAL_OBJECT_LABELS[rule.object] || rule.object} Rule`;
+      document.getElementById("objRuleObjectSelect").value = rule.object;
+      document.getElementById("objRuleStartTime").value = rule.start;
+      document.getElementById("objRuleEndTime").value = rule.end;
+      document.getElementById("objectRuleFormContainer").style.display = "flex";
+      document.getElementById("objRuleObjectSelect").focus();
+    }
+
+    function hideObjectRuleForm() {
+      document.getElementById("objectRuleFormContainer").style.display = "none";
+      editingObjectRuleIndex = -1;
+    }
+
+    function saveObjectRuleFromForm() {
+      const obj = document.getElementById("objRuleObjectSelect").value;
+      const start = document.getElementById("objRuleStartTime").value;
+      const end = document.getElementById("objRuleEndTime").value;
+
+      if (!start || !end) {
+        alert("Please specify both start and end times!");
+        return;
+      }
+
+      if (editingObjectRuleIndex >= 0) {
+        objectSchedule[editingObjectRuleIndex] = { object: obj, start, end };
+      } else {
+        objectSchedule.push({ object: obj, start, end });
+      }
+
+      saveObjectSchedule();
+      hideObjectRuleForm();
+      renderObjectScheduleList();
+    }
+
+    function deleteObjectRule(idx) {
+      const rule = objectSchedule[idx];
+      const name = CELESTIAL_OBJECT_LABELS[rule.object] || rule.object;
+      if (confirm(`Are you sure you want to delete the rule for ${name} (${rule.start} - ${rule.end})?`)) {
+        objectSchedule.splice(idx, 1);
+        saveObjectSchedule();
+        renderObjectScheduleList();
       }
     }
 
@@ -1516,6 +1767,195 @@
       };
     }
 
+    // NAVIGATIONAL STARS EPHEMERIS
+    const NAV_STARS = {
+      SIRIUS:     { name: "Sirius",     ra: 101.287, dec: -16.716 },
+      CANOPUS:    { name: "Canopus",    ra:  95.988, dec: -52.696 },
+      VEGA:       { name: "Vega",       ra: 279.234, dec:  38.784 },
+      ARCTURUS:   { name: "Arcturus",   ra: 213.915, dec:  19.182 },
+      RIGEL:      { name: "Rigel",      ra:  78.634, dec:  -8.202 },
+      CAPELLA:    { name: "Capella",    ra:  79.172, dec:  45.998 },
+      BETELGEUSE: { name: "Betelgeuse", ra:  88.793, dec:   7.407 },
+      ALDEBARAN:  { name: "Aldebaran",  ra:  68.980, dec:  16.509 },
+      SPICA:      { name: "Spica",      ra: 201.298, dec: -11.161 },
+      ANTARES:    { name: "Antares",    ra: 247.352, dec: -26.432 },
+      ALTAIR:     { name: "Altair",     ra: 297.696, dec:   8.868 }
+    };
+
+    function calculateStarEphemeris(starKey, year, month, day, hour, minute, second, latDeg, lonDeg) {
+      const star = NAV_STARS[starKey];
+      if (!star) return calculatePolarisEphemeris(year, month, day, hour, minute, second, latDeg, lonDeg);
+
+      let ut = hour + minute / 60.0 + second / 3600.0;
+      let jd = julianDay(year, month, day, hour, minute, second);
+      let T = (jd - 2451545.0) / 36525.0;
+
+      let Y = T * 100.0;
+      let m_deg = 0.012812 * Y;
+      let n_deg = 0.005567 * Y;
+      let raRad = star.ra * D2R;
+      let decRad = star.dec * D2R;
+
+      let dRA = m_deg + n_deg * Math.sin(raRad) * Math.tan(decRad);
+      let dDec = n_deg * Math.cos(raRad);
+
+      let ra = normDeg(star.ra + dRA);
+      let dec = star.dec + dDec;
+
+      let gmst = siderealTime(jd, ut);
+      let gha = normDeg(gmst - ra);
+      let lha = normDeg(gha + lonDeg);
+
+      let latRad = latDeg * D2R;
+      let starDecRad = dec * D2R;
+      let lhaRad = lha * D2R;
+
+      let sinHc = Math.sin(latRad) * Math.sin(starDecRad) + Math.cos(latRad) * Math.cos(starDecRad) * Math.cos(lhaRad);
+      let hc = Math.asin(Math.max(-1.0, Math.min(1.0, sinHc))) * R2D;
+
+      let cosZ = (Math.sin(starDecRad) - Math.sin(latRad) * Math.sin(hc * D2R)) / (Math.cos(latRad) * Math.cos(hc * D2R));
+      let z = Math.acos(Math.max(-1.0, Math.min(1.0, cosZ))) * R2D;
+      let zn = (lha > 180.0) ? z : (360.0 - z);
+
+      let diffHours = (360.0 - lha) / 15.041;
+      let transitGMT = (ut + diffHours + 48.0) % 24.0;
+
+      return {
+        gha, dec, lha, ra,
+        semiDiameter: 0.0,
+        hc, zn,
+        transitGMT, riseGMT: null, setGMT: null, dawnGMT: null, duskGMT: null
+      };
+    }
+
+    // NAVIGATIONAL PLANETS EPHEMERIS
+    const NAV_PLANETS = {
+      VENUS: {
+        name: "Venus",
+        a: 0.72333566, da: 0.00000390,
+        e: 0.00677672, de: -0.00004107,
+        I: 3.39467605, dI: -0.00078890,
+        L: 181.97909950, dL: 58517.81538729,
+        peri: 131.60246718, dperi: 0.00268329,
+        node: 76.67984255, dnode: -0.27769418
+      },
+      MARS: {
+        name: "Mars",
+        a: 1.52371034, da: 0.00001847,
+        e: 0.09339410, de: 0.00007882,
+        I: 1.84969142, dI: -0.00813131,
+        L: -4.55343205, dL: 19140.30268499,
+        peri: -23.94362959, dperi: 0.44441088,
+        node: 49.55953891, dnode: -0.29257343
+      },
+      JUPITER: {
+        name: "Jupiter",
+        a: 5.20288700, da: -0.00011607,
+        e: 0.04838624, de: -0.00013253,
+        I: 1.30439695, dI: -0.00183714,
+        L: 34.39644051, dL: 3034.74612775,
+        peri: 14.72847983, dperi: 0.21252668,
+        node: 100.47390909, dnode: 0.20469106
+      },
+      SATURN: {
+        name: "Saturn",
+        a: 9.53667594, da: -0.00125060,
+        e: 0.05386179, de: -0.00050991,
+        I: 2.48599187, dI: 0.00193609,
+        L: 49.95424423, dL: 1222.49362201,
+        peri: 92.59887831, dperi: -0.41897216,
+        node: 113.66242448, dnode: -0.28867794
+      }
+    };
+
+    function calculatePlanetEphemeris(planetKey, year, month, day, hour, minute, second, latDeg, lonDeg) {
+      const pl = NAV_PLANETS[planetKey];
+      if (!pl) return calculatePolarisEphemeris(year, month, day, hour, minute, second, latDeg, lonDeg);
+
+      let ut = hour + minute / 60.0 + second / 3600.0;
+      let jd = julianDay(year, month, day, hour, minute, second);
+      let T = (jd - 2451545.0) / 36525.0;
+
+      function getHelioCoords(p) {
+        let a = p.a + p.da * T;
+        let e = p.e + p.de * T;
+        let I = (p.I + p.dI * T) * D2R;
+        let L = normDeg(p.L + p.dL * T);
+        let peri = normDeg(p.peri + p.dperi * T);
+        let node = normDeg(p.node + p.dnode * T) * D2R;
+        let w = normDeg(peri - (p.node + p.dnode * T)) * D2R;
+
+        let M = normDeg(L - peri) * D2R;
+        let E = M + e * Math.sin(M);
+        for (let iter = 0; iter < 5; iter++) {
+          E = E - (E - e * Math.sin(E) - M) / (1.0 - e * Math.cos(E));
+        }
+
+        let xPrim = a * (Math.cos(E) - e);
+        let yPrim = a * Math.sqrt(Math.max(0, 1.0 - e * e)) * Math.sin(E);
+
+        let cosw = Math.cos(w), sinw = Math.sin(w);
+        let cosN = Math.cos(node), sinN = Math.sin(node);
+        let cosI = Math.cos(I), sinI = Math.sin(I);
+
+        let x = (cosw * cosN - sinw * sinN * cosI) * xPrim + (-sinw * cosN - cosw * sinN * cosI) * yPrim;
+        let y = (cosw * sinN + sinw * cosN * cosI) * xPrim + (-sinw * sinN + cosw * cosN * cosI) * yPrim;
+        let z = (sinw * sinI) * xPrim + (cosw * sinI) * yPrim;
+
+        return { x, y, z };
+      }
+
+      const earthParams = {
+        a: 1.00000261, da: 0.00000562,
+        e: 0.01671123, de: -0.00004392,
+        I: 0.00001531, dI: -0.01294668,
+        L: 100.46457166, dL: 35999.37244981,
+        peri: 102.93768193, dperi: 0.32327364,
+        node: 0.0, dnode: 0.0
+      };
+
+      let ePos = getHelioCoords(earthParams);
+      let pPos = getHelioCoords(pl);
+
+      let dx = pPos.x - ePos.x;
+      let dy = pPos.y - ePos.y;
+      let dz = pPos.z - ePos.z;
+
+      let eps = (23.439291 - 0.0130042 * T) * D2R;
+      let xEq = dx;
+      let yEq = dy * Math.cos(eps) - dz * Math.sin(eps);
+      let zEq = dy * Math.sin(eps) + dz * Math.cos(eps);
+
+      let dist = Math.sqrt(xEq * xEq + yEq * yEq + zEq * zEq);
+      let ra = normDeg(Math.atan2(yEq, xEq) * R2D);
+      let dec = Math.asin(Math.max(-1.0, Math.min(1.0, zEq / dist))) * R2D;
+
+      let gmst = siderealTime(jd, ut);
+      let gha = normDeg(gmst - ra);
+      let lha = normDeg(gha + lonDeg);
+
+      let latRad = latDeg * D2R;
+      let decRad = dec * D2R;
+      let lhaRad = lha * D2R;
+
+      let sinHc = Math.sin(latRad) * Math.sin(decRad) + Math.cos(latRad) * Math.cos(decRad) * Math.cos(lhaRad);
+      let hc = Math.asin(Math.max(-1.0, Math.min(1.0, sinHc))) * R2D;
+
+      let cosZ = (Math.sin(decRad) - Math.sin(latRad) * Math.sin(hc * D2R)) / (Math.cos(latRad) * Math.cos(hc * D2R));
+      let z = Math.acos(Math.max(-1.0, Math.min(1.0, cosZ))) * R2D;
+      let zn = (lha > 180.0) ? z : (360.0 - z);
+
+      let diffHours = (360.0 - lha) / 15.0;
+      let transitGMT = (ut + diffHours + 48.0) % 24.0;
+
+      return {
+        gha, dec, lha, ra,
+        semiDiameter: 0.2,
+        hc, zn,
+        transitGMT, riseGMT: null, setGMT: null, dawnGMT: null, duskGMT: null
+      };
+    }
+
     function fmtDegMin(val, isLon = false) {
       let abs = Math.abs(val);
       let deg = Math.floor(abs);
@@ -1545,15 +1985,41 @@
     let currentCalculation = null;
 
     function autoSelectCelestialObject(watchTimeStr) {
+      if (!autoObjectEnabled) return;
       if (!watchTimeStr) return;
-      const hour = parseInt(watchTimeStr.split(":")[0], 10) || 0;
-      let obj = "SUN";
-      if (hour >= 4 && hour < 16) {
-        obj = "SUN";
-      } else {
-        obj = "MOON";
+
+      const parts = watchTimeStr.split(":").map(Number);
+      const minutes = (parts[0] || 0) * 60 + (parts[1] || 0);
+
+      let matchedObj = null;
+
+      for (const rule of objectSchedule) {
+        if (!rule.start || !rule.end) continue;
+        const sParts = rule.start.split(":").map(Number);
+        const eParts = rule.end.split(":").map(Number);
+        const sMin = (sParts[0] || 0) * 60 + (sParts[1] || 0);
+        const eMin = (eParts[0] === 24 ? 24 * 60 : (eParts[0] || 0) * 60 + (eParts[1] || 0));
+
+        if (sMin <= eMin) {
+          if (minutes >= sMin && minutes < eMin) {
+            matchedObj = rule.object;
+            break;
+          }
+        } else {
+          // Interval crosses midnight (e.g. 20:00 - 08:00)
+          if (minutes >= sMin || minutes < eMin) {
+            matchedObj = rule.object;
+            break;
+          }
+        }
       }
-      document.getElementById("celestialObject").value = obj;
+
+      if (matchedObj) {
+        const select = document.getElementById("celestialObject");
+        if (select && select.value !== matchedObj) {
+          select.value = matchedObj;
+        }
+      }
     }
 
     function autoSelectRemarks() {
@@ -1709,6 +2175,12 @@
           res = calculateSunEphemeris(year, month, day, hour, minute, second, latitude, longitude);
         } else if (obj === "MOON") {
           res = calculateMoonEphemeris(year, month, day, hour, minute, second, latitude, longitude);
+        } else if (obj === "POLARIS") {
+          res = calculatePolarisEphemeris(year, month, day, hour, minute, second, latitude, longitude);
+        } else if (NAV_PLANETS[obj]) {
+          res = calculatePlanetEphemeris(obj, year, month, day, hour, minute, second, latitude, longitude);
+        } else if (NAV_STARS[obj]) {
+          res = calculateStarEphemeris(obj, year, month, day, hour, minute, second, latitude, longitude);
         } else {
           res = calculatePolarisEphemeris(year, month, day, hour, minute, second, latitude, longitude);
         }
@@ -1738,7 +2210,8 @@
 
     function renderConsoleOutput(c) {
       const decSign = c.dec >= 0 ? "N" : "S";
-      const objName = c.object === "SUN" ? "Sun" : (c.object === "MOON" ? "Moon" : "Polaris");
+      const rawName = CELESTIAL_OBJECT_LABELS[c.object] || c.object;
+      const objName = rawName.replace(/^[^\w\s]+\s*/, "");
       
       let out = `${objName} ${String(c.day).padStart(2, '0')}.${String(c.month).padStart(2, '0')}.${c.year} ${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')}:${String(c.second).padStart(2, '0')} GMT\n`;
       out += `GHA:${fmtDegMin(c.gha)}  Dec:${fmtDegMin(c.dec)}${decSign}\n`;
@@ -1753,7 +2226,7 @@
         out += `Set : ${fmtTimeHMS(c.setGMT)} GMT\n`;
         out += `morning civil twilight: ${fmtTimeHMS(c.dawnGMT)} GMT\n`;
         out += `evening civil twilight: ${fmtTimeHMS(c.duskGMT)} GMT\n`;
-      } else if (c.transitGMT) {
+      } else if (c.transitGMT !== null && c.transitGMT !== undefined) {
         out += `Merid.: ${fmtTimeHMS(c.transitGMT)} GMT\n`;
       }
 
@@ -2253,6 +2726,7 @@
       setTheme(savedTheme);
 
       loadWatchSchedule();
+      loadObjectSchedule();
       loadTimeDisplayPref();
 
       const initWatchTime = document.getElementById("watchTime").value;
